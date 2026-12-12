@@ -1,0 +1,14 @@
+import std;
+import text_wrap from "..";
+fn main() {
+    let s = "AB cd汉éf\r\n\n"; var out = str(""); var map: i64[>..] = [];
+    assert(text_wrap::wrap_lines(s, 4, true, out, map) == -1 && out[..] == "AB \ncd汉\néf\r\n\n" && map[3] == 3 && map[4] == 3);
+    let n = map.len;
+    assert(text_wrap::wrap_lines("中\xe4\xb8", 2, false, out, map) == 3 && map.len == n);
+    assert(text_wrap::wrap_lines("a\t\xff", 2, true, out, map) == 1 && out.len == n);
+    assert(text_wrap::wrap_diagnostic(text_wrap::wrap_lines("", 0, true, out, map)) == "invalid width");
+    assert(text_wrap::wrap_lines("", 1, false, out, map) == -1 && map.len == n);
+    var b = str(""); var ids: i64[>..] = []; assert(text_wrap::wrap_lines(s, 4, true, b, ids) == -1 && b[..] == out[..]);
+    var c = str(""); assert(text_wrap::wrap_lines("汉éa", 1, false, c, ids) == -1 && c[..] == "汉\né\na");
+    print("E2E OK");
+}
