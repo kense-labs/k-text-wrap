@@ -10,5 +10,6 @@ fn main() {
     assert(text_wrap::wrap_lines("", 1, false, out, map) == -1 && map.len == n);
     var b = str(""); var ids: i64[>..] = []; assert(text_wrap::wrap_lines(s, 4, true, b, ids) == -1 && b[..] == out[..]);
     var c = str(""); assert(text_wrap::wrap_lines("汉éa", 1, false, c, ids) == -1 && c[..] == "汉\né\na");
+    var w4 = str(""); var m4: i64[>..] = []; assert(text_wrap::wrap_lines("😀a", 4, false, w4, m4) == -1 && w4[..] == "😀a");
     print("E2E OK");
 }
