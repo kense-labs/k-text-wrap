@@ -11,5 +11,9 @@ fn main() {
     var b = str(""); var ids: i64[>..] = []; assert(text_wrap::wrap_lines(s, 4, true, b, ids) == -1 && b[..] == out[..]);
     var c = str(""); assert(text_wrap::wrap_lines("汉éa", 1, false, c, ids) == -1 && c[..] == "汉\né\na");
     var w4 = str(""); var m4: i64[>..] = []; assert(text_wrap::wrap_lines("😀a", 4, false, w4, m4) == -1 && w4[..] == "😀a");
+    var wa = str(""); var ma: i64[>..] = [];
+    assert(text_wrap::wrap_lines("hello world foo bar\nabcdefghij", 8, true, wa, ma) == -1 && wa[..] == "hello \nworld \nfoo bar\nabcdefgh\nij");
+    assert(text_wrap::wrap_lines("0123456789abcdef\t!", 8, true, wa, ma) == 16);
+    var wn = str(""); var mn: i64[>..] = []; assert(text_wrap::wrap_lines("é", 4, false, wn, mn) == -1 && wn[..] == "é");
     print("E2E OK");
 }
